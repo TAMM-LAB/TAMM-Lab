@@ -1,6 +1,6 @@
 # دليل المختبر وبنك الدم
 
-https://wazenkfch-hub.github.io/lab-guide/
+https://tamm-lab.github.io/TAMM-Lab/
 
 صفحة تعليمات ثابتة للمراجعين. لا تجمع بيانات ولا تحفظها.
 
