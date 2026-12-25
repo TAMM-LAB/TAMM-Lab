@@ -220,8 +220,9 @@ nav button.mid{color:var(--brand);font-weight:700;margin-top:-26px}nav button.mi
 <footer><p>قسم المختبر وبنك الدم – مستشفى الملك فهد المركزي بجازان</p><p>إرشادات عامة، وتعليمات طبيبك والمختبر هي المعتمدة.</p></footer></div>
 <nav id="nav"></nav>
 <script>
-/* معلومات القسم: اكتبها بين علامتي ` وستظهر في صفحة «القسم» */
-const DEPT=`مدة ظهور النتائج: خلال ساعات العمل الرسمية إذا كانت مكتملة. وإذا لم تكتمل تُكتب حالتها «تحت الإجراء».`;
+/* معلومات القسم تُقرأ من info.txt عند كل فتح للصفحة */
+let DEPT="";
+const loadInfo=()=>fetch("info.txt",{cache:"no-cache"}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(t.trim()!==DEPT.trim()){DEPT=t;render()}}).catch(()=>{});
 /* رابط المساعد الذكي (يحتاج حساب Claude) */
 const AI="https://claude.ai/artifact/Uf46deF1vQ2e87MrHYgEt6";
 const $=s=>document.querySelector(s),esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -254,7 +255,7 @@ function render(){
  document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.n});
  if(last!==h){A.classList.remove("enter");void A.offsetWidth;A.classList.add("enter");scrollTo(0,0);last=h}
 }
-$("#back").onclick=()=>{location.hash="guide"};addEventListener("hashchange",render);render();
+$("#back").onclick=()=>{location.hash="guide"};addEventListener("hashchange",render);render();loadInfo();document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadInfo()});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body></html>
