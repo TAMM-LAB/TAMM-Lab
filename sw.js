@@ -1,0 +1,4 @@
+const C="lab-1",F=["./", "manifest.json", "img/46f584138235.png", "img/a2cab2bab90f.png", "img/acc-aabb-w.png", "img/acc-cap-w.png", "img/acc-cbahi-w.png", "img/acc-scfhs-w.png", "img/acc-sfda-w.png", "img/icon-180.png", "img/icon-192.png", "img/icon-512.png", "img/kfch-bld-L.webp"];
+addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
+addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("lab-")&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(C).then(k=>k.put(e.request,c))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match("./"))))});
